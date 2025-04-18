@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cache Eviction Arena</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Cache Eviction Arena</h1>
+    <p>Compare LRU, LFU, and FIFO eviction strategies on synthetic access traces.</p>
+  </header>
+
+  <main>
+    <section class="panel controls">
+      <h2>Workload Config</h2>
+      <label>Cache capacity
+        <input id="capacity" type="range" min="2" max="30" value="8" />
+      </label>
+      <label>Keyspace size
+        <input id="keyspace" type="range" min="10" max="200" value="40" />
+      </label>
+      <label>Hotset bias
+        <input id="bias" type="range" min="0" max="100" value="70" />
+      </label>
+      <div class="actions">
+        <button id="run100">Run 100 Requests</button>
+        <button id="run1k">Run 1000 Requests</button>
+        <button id="reset">Reset</button>
+      </div>
+      <article class="stats">
+        <p>LRU hit rate: <strong id="lru">0%</strong></p>
+        <p>LFU hit rate: <strong id="lfu">0%</strong></p>
+        <p>FIFO hit rate: <strong id="fifo">0%</strong></p>
+      </article>
+    </section>
+
+    <section class="panel viz">
+      <h2>Hit Rate Timeline</h2>
+      <canvas id="chart" width="840" height="320"></canvas>
+      <h3>Recent Accesses</h3>
+      <ul id="trace"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
